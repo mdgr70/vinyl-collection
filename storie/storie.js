@@ -156,19 +156,11 @@
   }
 
   // Scelta dell'artista del giorno, in ordine di priorità:
-  // 1. prima visita al sito -> Bruce Springsteen
-  // 2. ricorrenza di oggi (nascita/scomparsa, poi evento) di un artista presente in collezione
-  // 3. rotazione casuale giornaliera
+  // 1. ricorrenza di oggi (nascita/scomparsa, poi evento) di un artista presente in collezione
+  // 2. rotazione casuale giornaliera
   async function loadSpotlight(candidates, rnd) {
     const box = document.getElementById('spotlight');
     const order = [];                                  // elementi { art, reason }
-    const FIRST_VISIT_KEY = 'st:firstVisitDone';
-    const featured = artistMap.get(norm('Bruce Springsteen'));
-    const firstSession = !localStorage.getItem(FIRST_VISIT_KEY) || sessionStorage.getItem(FIRST_VISIT_KEY);
-    if (featured && firstSession) {   // resta Springsteen per tutta la prima navigazione, anche tornando indietro
-      order.push({ art: featured, reason: 'In evidenza per la tua prima visita' });
-      try { localStorage.setItem(FIRST_VISIT_KEY, '1'); sessionStorage.setItem(FIRST_VISIT_KEY, '1'); } catch { }
-    }
 
     const items = await getOnThisDay().catch(() => null) || [];
     const dateStr = today.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
