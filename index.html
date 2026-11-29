@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chrome &amp; Vinyl</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    .hero {
+      position: relative; text-align: center; padding: 80px 24px 50px; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; left: 50%; top: -260px; width: 620px; height: 620px; transform: translateX(-50%);
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle, #1b1b1f 0 3px, #222227 3px 5px);
+      box-shadow: 0 0 0 1px #2a2a30;
+      opacity: .55; animation: spin 30s linear infinite; z-index: -1;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 50%; top: -20px; width: 140px; height: 140px; transform: translateX(-50%);
+      border-radius: 50%; background: radial-gradient(circle, #121214 0 8px, var(--accent) 9px); opacity: .35; z-index: -1;
+    }
+    @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin: 120px 0 10px; letter-spacing: -.02em; }
+    .hero h1 { font-style: italic; font-weight: 900; text-transform: uppercase; }
+    .hero h1 .chrome {   /* effetto cromatura da paraurti anni '70 */
+      background: linear-gradient(180deg, #ffffff 0%, #c9ccd3 38%, #5b5f68 50%, #e9ebef 62%, #9aa0aa 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 3px 0 #1a1a1e) drop-shadow(0 0 18px rgba(232,163,61,.25));
+    }
+    .hero h1 .amp { color: var(--accent); }
+    .hero p.slogan {
+      margin-top: 14px; color: var(--accent); font-size: 1.05rem; font-weight: 700;
+      font-style: italic; text-transform: uppercase; letter-spacing: .35em;
+    }
+    .hero p { color: var(--muted); font-size: 1.15rem; margin: 0; }
+
+    .doors {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+      max-width: 1200px; width: 100%; margin: 20px auto 60px; padding: 0 28px;
+    }
+    .door {
+      position: relative; display: flex; flex-direction: column; min-height: 340px;
+      border-radius: 18px; overflow: hidden; text-decoration: none; color: var(--text);
+      background: var(--panel); border: 1px solid #2a2a30;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .door:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,.55); border-color: var(--accent); }
+    .door .art { position: relative; height: 190px; overflow: hidden; }
+    .door.c1 .art { background: linear-gradient(135deg, #3a2410, #e8a33d); }
+    .door.c2 .art { background: linear-gradient(135deg, #10263a, #3d9de8); }
+    .door.c3 .art { background: linear-gradient(135deg, #2a103a, #b03de8); }
+    /* collage: griglia 6 x 2 */
+    .collage { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2px; height: 100%; }
+    .collage img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+    /* foto e vinili: sparsi e mischiati su un tavolo di legno */
+    .collage.photos, .collage.covers {
+      display: block; position: relative;
+      background:
+        radial-gradient(ellipse at 30% 20%, rgba(255,220,160,.18), transparent 60%),
+        repeating-linear-gradient(92deg, #5a3a22 0 7px, #4e3220 7px 11px, #63412a 11px 19px, #553722 19px 24px);
+    }
+    .collage.photos img {
+      position: absolute; width: 21%; height: auto; aspect-ratio: 4 / 5;
+      object-fit: cover; object-position: center 25%;
+      border: 3px solid #f4f0e6; border-bottom-width: 9px;   /* bordo bianco da stampa/polaroid */
+      box-shadow: 0 3px 8px rgba(0,0,0,.55);
+      filter: saturate(1.15) contrast(1.05);
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+      transition: transform .45s;
+    }
+    /* al passaggio del mouse le foto si "rimescolano" un po' */
+    .door:hover .collage.photos img { transform: translate(-50%, -50%) rotate(calc(var(--r, 0deg) * 1.5)) scale(1.04); }
+
+    /* vinili: copertina quadrata, da alcune spunta il disco */
+    .sleeve {
+      position: absolute; width: 23%; aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+      transition: transform .45s;
+    }
+    .sleeve img {
+      position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block;
+      box-shadow: 0 4px 10px rgba(0,0,0,.6); outline: 1px solid rgba(0,0,0,.35);
+    }
+    .sleeve .disc {
+      position: absolute; z-index: 0; top: 4%; left: var(--out, 30%); width: 92%; aspect-ratio: 1; border-radius: 50%;
+      background:
+        radial-gradient(circle, #111 0 3%, var(--label, #c81d25) 3.5% 30%, transparent 31%),
+        repeating-radial-gradient(circle, #121212 0 1.5px, #262626 1.5px 3px);
+      box-shadow: 0 3px 8px rgba(0,0,0,.55);
+      transition: left .45s;
+    }
+    .door:hover .sleeve { transform: translate(-50%, -50%) rotate(calc(var(--r, 0deg) * 1.5)) scale(1.04); }
+    .door:hover .sleeve .disc { left: calc(var(--out, 30%) + 8%); }   /* il disco esce un po' di più */
+    .door .art .dj { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 71%; filter: contrast(1.12) brightness(1.06); }
+    /* colorazione "a mano" della foto in bianco e nero: livelli di colore fusi con la foto */
+    .door .art .tint { position: absolute; inset: 0; pointer-events: none; }
+    .door .art .tint.hue {     /* dà la tinta alle zone (mantiene luci e ombre della foto) */
+      mix-blend-mode: color;
+      background:
+        radial-gradient(ellipse 30% 55% at 20% 42%, rgba(196,118,66,.95), transparent 72%),     /* capelli e viso del DJ */
+        radial-gradient(ellipse 34% 45% at 30% 90%, rgba(170,78,58,.6), transparent 80%),       /* maglione */
+        linear-gradient(180deg, rgba(38,118,138,.9) 0%, rgba(38,118,138,.75) 38%, rgba(214,146,62,.85) 62%, rgba(150,92,48,.9) 100%);  /* mixer azzurro, banco ambra */
+    }
+    .door .art .tint.warm {    /* luce calda da studio anni '70 */
+      mix-blend-mode: soft-light;
+      background: linear-gradient(135deg, rgba(255,170,90,.55), rgba(255,120,60,.15) 50%, rgba(80,160,200,.35));
+    }
+    .door .art::after {   /* sfumatura verso il testo della card */
+      content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(transparent, rgba(28,28,32,.85)); pointer-events: none;
+    }
+    .door .badge {
+      position: absolute; left: 14px; bottom: 10px; z-index: 1; font-size: 1.6rem;
+      background: rgba(18,18,20,.75); border-radius: 12px; padding: 4px 8px; line-height: 1;
+    }
+    .door .body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+    .door h2 { margin: 0 0 8px; font-size: 1.45rem; }
+    .door p { margin: 0 0 18px; color: var(--muted); line-height: 1.5; flex: 1; }
+    .door .go { color: var(--accent); font-weight: 600; }
+    footer { margin-top: auto; text-align: center; color: #5d5d66; font-size: .85rem; padding: 20px; }
+    footer details { margin-top: 8px; }
+    footer summary { cursor: pointer; }
+    footer ul { list-style: none; padding: 0; margin: 10px auto 0; max-width: 900px; line-height: 1.7; font-size: .78rem; }
+    footer a { color: #8a8a94; }
+    @media (max-width: 900px) { .doors { grid-template-columns: 1fr; } .hero h1 { margin-top: 90px; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <h1><span class="chrome">Chrome</span> <span class="amp">&amp;</span> <span class="chrome">Vinyl</span></h1>
+    <p>Fari nella notte, juke-box accesi e vinili on the back seat.</p>
+    <p class="slogan">The Great American Spirit</p>
+  </section>
+
+  <main class="doors">
+    <a class="door c2" href="storie/">
+      <div class="art"><div class="collage photos" id="photos"></div><span class="badge">📰</span></div>
+      <div class="body">
+        <h2>Notizie e Storie</h2>
+        <p>Accadde oggi nella musica, artista del giorno, nuove uscite e biografie degli artisti presenti nella collezione.</p>
+        <span class="go">Leggi le storie →</span>
+      </div>
+    </a>
+    <a class="door c1" href="collection/">
+      <div class="art"><div class="collage covers" id="covers"></div><span class="badge">💿</span></div>
+      <div class="body">
+        <h2>La Collezione</h2>
+        <p>Sfoglia tutti i vinili, cerca per artista o titolo e scopri track list, crediti e curiosità di ogni disco.</p>
+        <span class="go">Entra nella collezione →</span>
+      </div>
+    </a>
+    <a class="door c3" href="podcast/">
+      <div class="art"><img class="dj" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/WFC-AM_%26_WKYS-FM_radio_operation.jpg/960px-WFC-AM_%26_WKYS-FM_radio_operation.jpg" alt="Un DJ mette un vinile sul piatto in uno studio radio del 1977" referrerpolicy="no-referrer"><div class="tint hue"></div><div class="tint warm"></div><span class="badge">🎙️</span></div>
+      <div class="body">
+        <h2>Podcast</h2>
+        <p>Episodi da ascoltare direttamente nel sito, dedicati agli artisti e ai dischi della collezione.</p>
+        <span class="go">Ascolta i podcast →</span>
+      </div>
+    </a>
+  </main>
+
+  <footer>
+    <details>
+      <summary>Crediti foto</summary>
+      <ul id="photoCredits"></ul>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:WFC-AM_%26_WKYS-FM_radio_operation.jpg" target="_blank" rel="noopener">DJ di WKYS-FM al giradischi (1977)</a> – foto di Thomas J. O'Halloran, Public domain (colorata per questo sito)</li>
+        <li>Foto degli artisti da Wikimedia Commons, con le licenze indicate · copertine dei dischi della collezione da Discogs</li>
+      </ul>
+    </details>
+  </footer>
+  <script src="assets/home.js"></script>
+</body>
+</html>

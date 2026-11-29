@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast – Chrome &amp; Vinyl</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="podcast.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="../" class="brand">🏁 Chrome &amp; Vinyl</a>
+    <nav class="nav">
+      <a href="../storie/">Storie</a>
+      <a href="../collection/">Collezione</a>
+      <a href="./" class="active">Podcast</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title">Podcast</h1>
+    <p class="page-sub">Storie di dischi e artisti della collezione, da ascoltare qui.</p>
+    <input class="pod-search" id="search" type="search" placeholder="Cerca un episodio…">
+    <div id="list"><div class="loading">Carico gli episodi</div></div>
+  </main>
+
+  <!-- player fisso in basso -->
+  <div class="player" id="player" hidden>
+    <img id="pImg" alt="">
+    <div class="pInfo"><b id="pTitle"></b><span id="pArtist"></span></div>
+    <div class="pCtrl">
+      <button id="back15" title="Indietro 15 s">⟲15</button>
+      <button id="play" class="big" title="Play/Pausa">▶</button>
+      <button id="fwd30" title="Avanti 30 s">30⟳</button>
+    </div>
+    <div class="pSeek">
+      <span id="cur">0:00</span>
+      <input id="seek" type="range" min="0" max="1000" value="0">
+      <span id="dur">0:00</span>
+    </div>
+    <button id="speed" class="speed" title="Velocità">1×</button>
+    <audio id="audio" preload="metadata"></audio>
+  </div>
+
+  <script src="podcast.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+.section { margin-bottom: 44px; }
+.section h2 { font-size: 1.4rem; margin: 0 0 6px; }
+.section .hint { color: var(--muted); margin: 0 0 18px; font-size: .92rem; }
+
+/* artista del giorno */
+.spotlight {
+  display: grid; grid-template-columns: 260px 1fr; gap: 30px; align-items: start;
+  background: linear-gradient(135deg, #1c1c20, #24201a); border: 1px solid #3a3020;
+  border-radius: 16px; padding: 26px;
+}
+.spotlight .photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; background: var(--panel2); display: block; }
+.spotlight .photo.ph { display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+.spotlight .tag { color: var(--accent); text-transform: uppercase; font-size: .78rem; letter-spacing: .12em; font-weight: 700; }
+.spotlight .reason { display: inline-block; margin-top: 8px; background: #3a2a10; color: var(--accent); border-radius: 999px; padding: 3px 12px; font-size: .82rem; }
+.spotlight h3 { font-size: 2rem; margin: 6px 0 12px; }
+.spotlight p { line-height: 1.65; margin: 0 0 12px; }
+.src { font-size: .8rem; color: var(--muted); }
+
+.minis { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.mini { width: 74px; text-decoration: none; color: var(--muted); font-size: .7rem; line-height: 1.2; }
+.mini img { width: 74px; height: 74px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 4px; background: var(--panel2); }
+
+/* accadde oggi */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.timeline li { display: flex; gap: 16px; background: var(--panel); border-radius: 10px; padding: 14px 18px; align-items: flex-start; }
+.timeline .yr { font-weight: 700; color: var(--accent); min-width: 52px; font-variant-numeric: tabular-nums; }
+.timeline .kind { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 3px; }
+.timeline .txt { flex: 1; line-height: 1.5; }
+.timeline img { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; }
+.badge { display: inline-block; margin-top: 6px; background: #3a2a10; color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: .75rem; text-decoration: none; }
+
+/* griglie */
+.row { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 18px; }
+.tile { text-decoration: none; color: var(--text); background: var(--panel); border-radius: 10px; overflow: hidden; display: block; transition: transform .15s; }
+.tile:hover { transform: translateY(-3px); }
+.tile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; background: var(--panel2); }
+.tile .m { padding: 9px 11px 11px; font-size: .85rem; }
+.tile .m b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .m span { color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .m em { color: var(--accent); font-style: normal; font-size: .75rem; }
+
+/* artisti */
+.artist-search { width: 100%; max-width: 420px; padding: 9px 14px; border-radius: 999px; border: 1px solid #3a3a42; background: var(--panel); color: var(--text); font-size: .95rem; margin-bottom: 16px; outline: none; }
+.artist-search:focus { border-color: var(--accent); }
+.artists { display: flex; flex-wrap: wrap; gap: 8px; }
+.artists a { text-decoration: none; color: var(--text); background: var(--panel); border: 1px solid #2a2a30; border-radius: 999px; padding: 6px 14px; font-size: .88rem; }
+.artists a:hover { border-color: var(--accent); }
+.artists a small { color: var(--muted); margin-left: 4px; }
+.more { margin-top: 14px; background: none; border: 1px solid #3a3a42; color: var(--text); padding: 7px 16px; border-radius: 999px; cursor: pointer; }
+
+/* storia artista */
+.back { display: inline-block; margin-bottom: 20px; color: var(--muted); text-decoration: none; }
+.story { display: grid; grid-template-columns: 1fr 300px; gap: 34px; align-items: start; }
+.story article { background: var(--panel); border-radius: 14px; padding: 28px 32px; line-height: 1.7; }
+.story article h1 { margin: 0 0 4px; font-size: 2.2rem; line-height: 1.15; }
+.story article h3 { color: var(--accent); margin: 28px 0 8px; font-size: 1.15rem; }
+.story article p { margin: 0 0 14px; }
+.story aside .photo { width: 100%; border-radius: 12px; display: block; margin-bottom: 18px; }
+.story aside h4 { margin: 0 0 12px; }
+.newslinks { display: grid; gap: 8px; margin-top: 18px; }
+.newslinks a { background: var(--panel); border-radius: 8px; padding: 10px 14px; text-decoration: none; font-size: .9rem; }
+
+@media (max-width: 860px) {
+  .spotlight, .story { grid-template-columns: 1fr; }
+  .spotlight .photo { max-width: 240px; }
+  .story article { padding: 20px; }
+}
