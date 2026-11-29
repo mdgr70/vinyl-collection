@@ -10,18 +10,17 @@
     .hero {
       position: relative; text-align: center; padding: 80px 24px 50px; overflow: hidden;
     }
-    .hero::before {
-      content: ""; position: absolute; left: 50%; top: -260px; width: 620px; height: 620px; transform: translateX(-50%);
-      border-radius: 50%;
-      background: repeating-radial-gradient(circle, #1b1b1f 0 3px, #222227 3px 5px);
-      box-shadow: 0 0 0 1px #2a2a30;
-      opacity: .55; animation: spin 30s linear infinite; z-index: -1;
+    /* sfondo: la Carousel House di Asbury Park, Jersey Shore, sfumata verso il nero in basso */
+    .bg-photo {
+      position: fixed; inset: 0; z-index: -1;
+      background: url("https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Asbury_Park_Carousel_and_Steam_Plant_%2853002882459%29.jpg/1920px-Asbury_Park_Carousel_and_Steam_Plant_%2853002882459%29.jpg") center 35% / cover no-repeat;
     }
-    .hero::after {
-      content: ""; position: absolute; left: 50%; top: -20px; width: 140px; height: 140px; transform: translateX(-50%);
-      border-radius: 50%; background: radial-gradient(circle, #121214 0 8px, var(--accent) 9px); opacity: .35; z-index: -1;
+    .bg-photo::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(18,18,20,.30) 0%, rgba(18,18,20,.50) 35%, rgba(18,18,20,.88) 65%, #121214 92%);
     }
-    @keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
+    .hero p { text-shadow: 0 2px 8px rgba(0,0,0,.85); }
+    .hero p:not(.slogan) { color: #e4e4ea; }
     .hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); margin: 120px 0 10px; letter-spacing: -.02em; }
     .hero h1 { font-style: italic; font-weight: 900; text-transform: uppercase; }
     .hero h1 .chrome {   /* effetto cromatura da paraurti anni '70 */
@@ -127,6 +126,7 @@
   </style>
 </head>
 <body>
+  <div class="bg-photo" role="img" aria-label="La Carousel House di Asbury Park, sulla Jersey Shore, al tramonto"></div>
   <section class="hero">
     <h1><span class="chrome">Chrome</span> <span class="amp">&amp;</span> <span class="chrome">Vinyl</span></h1>
     <p>Fari nella notte, juke-box accesi e vinili on the back seat.</p>
@@ -165,6 +165,7 @@
       <summary>Crediti foto</summary>
       <ul id="photoCredits"></ul>
       <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Asbury_Park_Carousel_and_Steam_Plant_(53002882459).jpg" target="_blank" rel="noopener">Sfondo: Carousel House, Asbury Park</a> – foto di joiseyshowaa, CC BY-SA 2.0</li>
         <li><a href="https://commons.wikimedia.org/wiki/File:WFC-AM_%26_WKYS-FM_radio_operation.jpg" target="_blank" rel="noopener">DJ di WKYS-FM al giradischi (1977)</a> – foto di Thomas J. O'Halloran, Public domain (colorata per questo sito)</li>
         <li>Foto degli artisti da Wikimedia Commons, con le licenze indicate · copertine dei dischi della collezione da Discogs</li>
       </ul>
