@@ -70,6 +70,30 @@
       `<img src="${esc(src)}" alt="${esc(title)}" title="${esc(title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"></div>`;
   }).join('');
 
+  // film: locandine di titoli della videoteca, prese dalle voci di Wikipedia inglese (una richiesta, poi in cache)
+  const FILM_TITLES = ['American Graffiti', 'The Blues Brothers (film)', 'Grease (film)', 'Rocky', 'Back to the Future',
+    'Star Wars (film)', 'Easy Rider', 'Almost Famous', 'Jaws (film)', 'E.T. the Extra-Terrestrial', 'The Godfather', 'Pulp Fiction'];
+  async function loadPosters() {
+    const key = 'home:posters:v1';
+    try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.t < 30 * 864e5) return c.d; } catch { }
+    const url = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail' +
+      '&pithumbsize=200&pilicense=any&pilimit=50&titles=' + encodeURIComponent(FILM_TITLES.join('|'));
+    const d = await (await fetch(url)).json();
+    const alias = {};
+    [...(d.query?.normalized || []), ...(d.query?.redirects || [])].forEach(n => { alias[n.from] = n.to; });
+    const byTitle = {};
+    Object.values(d.query?.pages || {}).forEach(p => { if (p.thumbnail) byTitle[p.title] = p.thumbnail.source; });
+    const out = FILM_TITLES.map(t => { let f = t; while (alias[f]) f = alias[f]; return { t: t.replace(/ \(film\)$/, ''), src: byTitle[f] }; }).filter(x => x.src);
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: out })); } catch { }
+    return out;
+  }
+  loadPosters().then(list => {
+    const pos = scatter(list.length, 6, 2, 1973, 8, 18, 14);
+    document.getElementById('posters').innerHTML = list.map((p, i) =>
+      `<div class="poster-card" style="left:${pos[i].left.toFixed(1)}%;top:${pos[i].top.toFixed(1)}%;--r:${pos[i].rot}deg;z-index:${pos[i].z}">` +
+      `<img src="${esc(p.src)}" alt="${esc(p.t)}" title="${esc(p.t)}" loading="lazy" referrerpolicy="no-referrer"></div>`).join('');
+  }).catch(() => { /* senza rete resta lo sfondo colorato */ });
+
   // le miniature e i crediti arrivano dall'API di Wikimedia Commons (una sola richiesta, poi in cache)
   async function loadPhotos() {
     const key = 'home:photos:v5';
